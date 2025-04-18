@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "My First Post"
-date: 2025-04-18 12:00:00 -0700
+date: 2025-04-18 09:00:00 -0700
 categories: [Self-story]
 tags: [Blogger Dive In]
 ---
