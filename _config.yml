@@ -2,7 +2,7 @@ title: Phạm Nguyễn Hải Long
 description: AI Engineer specializing in EDA, Computer Vision, and full-stack AI systems.
 author: Phạm Nguyễn Hải Long
 
-permalink: /:year/:month/:title/
+permalink: /blog/:year/:month/:title/
 
 markdown: kramdown
 highlighter: rouge
