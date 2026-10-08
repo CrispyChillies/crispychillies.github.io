@@ -2,5 +2,13 @@
 
 source "https://rubygems.org"
 
-gem "jekyll"
-gem "github-pages", group: :jekyll_plugins
+gem "jekyll", "~> 4.3"
+
+group :jekyll_plugins do
+  gem "jekyll-feed"
+  gem "jekyll-sitemap"
+end
+
+gem "webrick"
+
+gem "html-proofer", group: :test
