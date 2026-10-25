@@ -46,6 +46,8 @@ title: Home
   }
   .details { padding-bottom: 30px; }
   .details p { margin: 0; padding-top: 4px; }
+  .details ul { margin: 6px 0 0; padding-left: 20px; }
+  .details li { margin-bottom: 6px; }
 
   .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px; margin-top: 15px; }
   .video img { width: 100%; height: 110px; object-fit: cover; border-radius: 4px; background: #f0f0f0; display: block; }
@@ -58,6 +60,7 @@ title: Home
     margin-right: 20px; flex-shrink: 0; background: #f0f0f0;
   }
   .project p { margin: 2px 0 0; }
+  .project .tag { font-size: 13px; color: #888; }
 
   .pub { border-left: 4px solid #4285F4; padding-left: 12px; margin-bottom: 20px; }
   .pub .venue { color: #0d8050; font-weight: 500; }
@@ -84,20 +87,38 @@ title: Home
   <div class="social">
     <a href="https://github.com/CrispyChillies" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
     <a href="https://www.linkedin.com/in/long-ph%E1%BA%A1m-419003249" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
-    <a href="#" aria-label="CV" title="CV / Resume"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM8 13h8v1.5H8V13zm0 3h8v1.5H8V16zm0-6h3v1.5H8V10z"/></svg></a>
+    <a href="resume/long_cv.pdf" aria-label="CV" title="CV / Resume"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM8 13h8v1.5H8V13zm0 3h8v1.5H8V16zm0-6h3v1.5H8V10z"/></svg></a>
   </div>
+  <p style="margin: 14px 0 0;"><a href="resume/long_cv.pdf" target="_blank" rel="noopener">View CV</a> &middot; <a href="resume/long_cv.pdf" download>Download PDF</a></p>
 </header>
 
 <hr style="border: 0; border-top: 1px solid #e5e5e5; margin: 40px 0;">
 
 <section class="timeline">
-  <div class="date">2026 – Present</div>
-  <div class="logo-cell"><img class="logo" src="assets/marvell_logo.jpeg" alt="Marvell Technology" data-fallback></div>
-  <div class="details"><p><strong>AI Engineer at Marvell Technology</strong>, developing machine learning models for circuit schematic understanding and Electronic Design Automation (EDA).</p></div>
+  <div class="date">Sep 2026 – Present</div>
+  <div class="logo-cell"><img class="logo" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="assets/qcd.png" alt="QCD Engineering Solutions" data-fallback></div>
+  <div class="details"><p><strong>Computer Vision Engineer at QCD Engineering Solutions</strong></p>
+    <ul>
+      <li>Designed the computer vision pipeline and labeling UI for a robotic welding system for shipyard clients.</li>
+      <li>Worked with a computer vision PhD researcher to select models for laser stripe recognition (DSNet and EUFNet).</li>
+      <li>Collaborated with the CAD team on the design and installation of a vision device mounted on a robot arm.</li>
+    </ul></div>
 
-  <div class="date">2025</div>
+  <div class="date">Jun 2026 – Present</div>
+  <div class="logo-cell"><img class="logo" src="assets/marvell_logo.jpeg" alt="Marvell Technology" data-fallback></div>
+  <div class="details"><p><strong>AI / Computer Vision Engineer at Marvell Technology</strong> (Intern &rarr; Full-time)</p>
+    <ul>
+      <li>Added prompt caching to ADA, an internal agentic AI system for analog circuit design, and designed a TUI to improve the user experience.</li>
+      <li>Integrated Virtuoso Bridge so ADA can design schematics and run simulations on its own to match a designer's spec; evaluated the agent on analog design benchmarks.</li>
+      <li>Built a Docker-based benchmark harness to evaluate coding agents on Terminal-Bench, and researched strategies to raise scores (more iterations, longer upfront planning instead of one-shot).</li>
+    </ul></div>
+
+  <div class="date">Jun – Aug 2025</div>
   <div class="logo-cell"><img class="logo" src="assets/tecalliance.png" alt="TecAlliance" data-fallback></div>
-  <div class="details"><p><strong>Machine Learning Intern at TecAlliance</strong>, building parsing engines and data pipelines in Python for vehicle diagram datasets.</p></div>
+  <div class="details"><p><strong>Machine Learning Intern at TecAlliance</strong></p>
+    <ul>
+      <li>Built a scalable parsing pipeline converting 10,000+ BMW wiring diagrams (SVG) into a standardized hierarchical dataset, with geometry-based heuristics to infer component connectivity and batch automation to cut manual inspection.</li>
+    </ul></div>
 
   <div class="date">2025</div>
   <div class="logo-cell"><img class="logo" src="assets/mindx.jpeg" alt="MindX" data-fallback></div>
@@ -109,7 +130,7 @@ title: Home
 
   <div class="date">2022 – 2026</div>
   <div class="logo-cell"><img class="logo" src="assets/hcmus.png" alt="HCMUS" data-fallback></div>
-  <div class="details"><p><strong>B.S. in Computer Science (Computer Vision)</strong> from <strong>University of Science, VNU-HCM</strong>. Thesis on Explainable AI and Content-Based Medical Image Retrieval using ConvNeXt V2 and DINOv2.</p></div>
+  <div class="details"><p><strong>B.S. in Information Technology (Computer Vision)</strong> from <strong>University of Science, VNU-HCM</strong>. GPA 3.63/4.0, IELTS 7.0. Thesis: Explainable Medical Image Retrieval System, evaluating deep learning backbones including ConvNeXt V2 and DINOv2.</p></div>
 </section>
 
 <hr style="border: 0; border-top: 1px solid #e5e5e5; margin: 40px 0;">
@@ -129,10 +150,21 @@ title: Home
 <section>
   <h2>pet projects</h2>
   <p class="subtext"><em>Selected projects and systems I've built. See more on my <a href="https://github.com/CrispyChillies">GitHub</a>.</em></p>
-  <div class="project"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="assets/medsight.jpeg" alt="" data-fallback><div><a href="https://github.com/CrispyChillies/MedsightAI-clone"><strong>MedsightAI</strong></a><p>Medical imaging platform for lung abnormality detection. Re-engineered research framework &amp; developed retrieval backbone using ConvNeXt V2 (Top 30, Data for Life Challenge).</p></div></div>
-  <div class="project"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="assets/chatgov.jpeg" alt="" data-fallback><div><a href="https://github.com/HiIamPhuc/ChatGOV"><strong>ChatGOV</strong></a><p>Public service chatbot architecture providing government administrative procedure information (First Place, UpYouth Tech Builder Challenge 2025).</p></div></div>
-  <div class="project"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="assets/arkedmind.jpeg" alt="" data-fallback><div><strong>ArkedMind SAT Platform</strong><p>Dynamic SAT Math question generator system utilizing LLMs, LaTeX/TikZ rendering engines, and FastAPI.</p></div></div>
+  <div class="project"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="assets/speakilo.png" alt="" data-fallback><div><strong>Speakilo &ndash; Offline AI Interpreter (Vi &harr; En/Ko/Zh)</strong> <span class="tag">Oct 2026</span><p>Benchmarked Hy-MT2, TranslateGemma and NLLB, then deployed the selected model on a Qualcomm device via ONNX export. Optimized it to run under 2.5GB RAM with a smaller model size.</p></div></div>
+  <div class="project"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="assets/arkedmind.jpeg" alt="" data-fallback><div><a href="https://arkedmind.com"><strong>ArkedMind &ndash; SAT/AP Question Generator</strong></a> <span class="tag">Production &middot; Feb 2026 &ndash; Present</span><p>Multi-stage LLM pipeline (generation, distractors, explanations) with 2-step validators and dynamic difficulty adaptation; evaluated GPT-4o, GLM-Z1 and GPT-5-mini for quality vs. latency. A VLM-based QC pipeline caught errors: on ~100 reviewed questions, ~95% were usable and on-context at 28.5s per question. Also built an OCR pipeline (PP-DocLayoutV3, GLM-OCR, DocRes, Real-ESRGAN), PostgreSQL schemas, REST APIs and Docker deployment.</p></div></div>
+  <div class="project"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="assets/medsight.jpeg" alt="" data-fallback><div><a href="https://github.com/CrispyChillies/MedsightAI-clone"><strong>MedsightAI &ndash; Medical Imaging Diagnosis</strong></a> <span class="tag">Top 30, Data for Life Challenge &middot; Nov&ndash;Dec 2025</span><p>XAI diagnostic framework with a ConvNeXt V2 retrieval engine (94.3% mAP on COVIx), Milvus vector search, and async FastAPI services integrating MedGemma. Includes a tool-calling chatbot to analyze flagged conditions and a Learning feature where students draw bounding boxes to locate diseases on VinDr images.</p></div></div>
+  <div class="project"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="assets/chatgov.jpeg" alt="" data-fallback><div><a href="https://github.com/HiIamPhuc/ChatGOV"><strong>ChatGOV &ndash; Public Service AI Agent</strong></a> <span class="tag">1st Place, UpYouth Tech Builder 2025 &middot; Sep 2025</span><p>Crawl4AI ingestion pipeline and LangChain RAG with LangGraph multi-turn state, function calling, and gRPC token streaming; added Pytest, GitHub Actions CI/CD, LangSmith monitoring, and Docker on Render + Supabase.</p></div></div>
   <div class="project"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="assets/noteus.jpeg" alt="" data-fallback><div><a href="https://github.com/Htaaxx/NoteUS"><strong>NoteUS</strong></a><p>AI-powered smart notebook generating mindmaps, flashcards, and active recall study tests.</p></div></div>
+</section>
+
+<hr style="border: 0; border-top: 1px solid #e5e5e5; margin: 40px 0;">
+
+<section>
+  <h2>skills</h2>
+  <p><strong>Programming:</strong> Python, C++, JavaScript/TypeScript<br>
+  <strong>ML &amp; AI:</strong> PyTorch, Hugging Face, LLM Agents (ReAct, MCP, evaluation harnesses), RAG, Milvus<br>
+  <strong>Computer Vision:</strong> Image Retrieval, VLMs, Object Detection, OCR &amp; Document AI, XAI, Edge Deployment (ONNX, Qualcomm)<br>
+  <strong>Backend &amp; Tools:</strong> FastAPI, Next.js, gRPC, PostgreSQL, MongoDB, Supabase, Docker, Linux, Git, GitHub Actions, LangChain, LangGraph</p>
 </section>
 
 <hr style="border: 0; border-top: 1px solid #e5e5e5; margin: 40px 0;">
