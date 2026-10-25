@@ -16,51 +16,52 @@ title: Home
     color: #111;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     line-height: 1.6;
+    font-size: 18px;
   }
-  .page { max-width: 850px; margin: 0 auto; padding: 40px 20px; background: #ffffff; }
+  .page { max-width: 960px; margin: 0 auto; padding: 40px 20px; background: #ffffff; }
   a { color: #0000ee; text-decoration: underline; }
   a:hover { color: #D49A36; }
-  h2 { font-size: 24px; font-weight: 600; margin: 0 0 6px; }
+  h2 { font-size: 28px; font-weight: 600; margin: 0 0 8px; }
   .subtext { color: #555; margin: 0 0 10px; }
   hr { border: 0; border-top: 1px solid #e5e5e5; margin: 40px 0; }
 
-  header { text-align: center; }
-  header img.avatar { width: 130px; height: 130px; border-radius: 50%; object-fit: cover; margin-bottom: 15px; background: #e8e8e8; }
-  header h1 { margin: 0 0 6px; }
-  header .subtitle { font-style: italic; color: #555; margin: 0 0 14px; }
-  .social { display: flex; justify-content: center; gap: 18px; }
-  .social a { color: #333; display: inline-flex; }
-  .social a:hover { color: #D49A36; }
-  .social svg { width: 28px; height: 28px; fill: currentColor; }
+  header { display: flex; align-items: center; justify-content: center; gap: 36px; text-align: left; }
+  header img.avatar { width: 170px; height: 170px; border-radius: 50%; object-fit: cover; flex-shrink: 0; background: #e8e8e8; }
+  header h1 { margin: 0 0 6px; font-size: 38px; font-weight: 600; }
+  header .subtitle { font-style: italic; color: #555; margin: 0 0 14px; max-width: 460px; }
+  .social { display: flex; gap: 14px; }
+  .social a { color: #fff; background: #333; border-radius: 50%; width: 38px; height: 38px; align-items: center; justify-content: center; display: inline-flex; }
+  .social a:hover { background: #D49A36; color: #fff; }
+  .social svg { width: 20px; height: 20px; fill: currentColor; }
 
-  .timeline { display: grid; grid-template-columns: 110px 60px 1fr; gap: 20px; position: relative; }
+  .timeline { display: grid; grid-template-columns: 120px 70px 1fr; gap: 20px; position: relative; }
   .timeline::before {
     content: ""; background: #e0e0e0; width: 2px; height: 100%;
-    position: absolute; left: 159px; /* centre of the 60px middle column */ top: 0; z-index: 1;
+    position: absolute; left: 174px; /* centre of the 70px middle column */ top: 0; z-index: 1;
   }
-  .date { font-size: 14px; text-align: right; color: #888; padding-top: 12px; }
+  .date { font-size: 16px; text-align: right; color: #888; padding-top: 14px; }
   .logo-cell { display: flex; justify-content: center; align-items: flex-start; }
   .logo {
-    width: 50px; height: 50px; border-radius: 8px; object-fit: cover; box-sizing: border-box;
+    width: 64px; height: 64px; border-radius: 8px; object-fit: cover; box-sizing: border-box;
     border: 1px solid #eee; background: #fff; z-index: 2; position: relative;
   }
-  .details { padding-bottom: 30px; }
+  .details { padding-bottom: 36px; }
   .details p { margin: 0; padding-top: 4px; }
-  .details ul { margin: 6px 0 0; padding-left: 20px; }
-  .details li { margin-bottom: 6px; }
+  .details ul { margin: 8px 0 0; padding-left: 22px; }
+  .details li { margin-bottom: 8px; }
 
   .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px; margin-top: 15px; }
   .video img { width: 100%; height: 110px; object-fit: cover; border-radius: 4px; background: #f0f0f0; display: block; }
   .video a { display: block; margin-top: 6px; font-weight: 500; }
-  .video .tag { font-size: 13px; color: #888; }
+  .video .tag { font-size: 14px; color: #888; }
 
   .project { display: flex; align-items: flex-start; margin-bottom: 22px; }
   .project img {
-    width: 80px; height: 80px; border-radius: 6px; object-fit: cover; border: 1px solid #eee;
-    margin-right: 20px; flex-shrink: 0; background: #f0f0f0;
+    width: 96px; height: 96px; border-radius: 6px; object-fit: cover; border: 1px solid #eee;
+    margin-right: 22px; flex-shrink: 0; background: #f0f0f0;
   }
   .project p { margin: 2px 0 0; }
-  .project .tag { font-size: 13px; color: #888; }
+  .project .tag { font-size: 14px; color: #888; }
 
   .pub { border-left: 4px solid #4285F4; padding-left: 12px; margin-bottom: 20px; }
   .pub .venue { color: #0d8050; font-weight: 500; }
@@ -68,12 +69,15 @@ title: Home
 
   .blog ul { list-style: none; padding: 0; margin: 10px 0 0; }
   .blog li { margin-bottom: 6px; }
-  .blog .post-date { color: #888; font-size: 14px; margin-right: 10px; }
+  .blog .post-date { color: #888; font-size: 16px; margin-right: 10px; }
 
-  @media (max-width: 600px) {
+  @media (max-width: 700px) {
+    header { flex-direction: column; text-align: center; }
+    .social { justify-content: center; }
     .timeline { grid-template-columns: 70px 50px 1fr; gap: 10px; }
     .timeline::before { left: 105px; }
     .logo { width: 44px; height: 44px; }
+    .date { font-size: 14px; }
   }
 </style>
 </head>
@@ -82,6 +86,7 @@ title: Home
 
 <header>
   <img class="avatar" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="assets/avatar.jpeg" alt="Pham Nguyen Hai Long" data-fallback>
+  <div>
   <h1>Pham Nguyen Hai Long</h1>
   <p class="subtitle">AI Engineer focusing on Machine Learning for Electronic Design Automation &amp; Computer Vision.</p>
   <div class="social">
@@ -90,6 +95,7 @@ title: Home
     <a href="resume/long_cv.pdf" aria-label="CV" title="CV / Resume"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM8 13h8v1.5H8V13zm0 3h8v1.5H8V16zm0-6h3v1.5H8V10z"/></svg></a>
   </div>
   <p style="margin: 14px 0 0;"><a href="resume/long_cv.pdf" target="_blank" rel="noopener">View CV</a> &middot; <a href="resume/long_cv.pdf" download>Download PDF</a></p>
+  </div>
 </header>
 
 <hr style="border: 0; border-top: 1px solid #e5e5e5; margin: 40px 0;">
