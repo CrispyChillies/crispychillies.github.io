@@ -4,6 +4,7 @@ vendor
 Gemfile.lock
 
 # Jekyll cache
+_drafts/
 .jekyll-cache
 .jekyll-metadata
 _site

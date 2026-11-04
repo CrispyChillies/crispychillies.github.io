@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: post
 title: On Vector Databases and Retrieval
 date: 2026-10-09
 ---

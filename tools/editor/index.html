@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog Editor</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: flex; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #222; }
+  aside { width: 260px; border-right: 1px solid #e5e5e5; background: #fafafa; display: flex; flex-direction: column; flex-shrink: 0; }
+  aside h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #888; margin: 18px 14px 6px; }
+  aside .list { overflow-y: auto; }
+  .item { padding: 8px 14px; cursor: pointer; font-size: 14px; border-left: 3px solid transparent; }
+  .item:hover { background: #f0f0f0; }
+  .item.active { background: #fff; border-left-color: #D49A36; }
+  .item small { display: block; color: #999; font-size: 12px; }
+  .empty { padding: 4px 14px; color: #aaa; font-size: 13px; }
+  main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .bar { display: flex; gap: 8px; align-items: center; padding: 10px 16px; border-bottom: 1px solid #e5e5e5; flex-wrap: wrap; }
+  .bar input#title { flex: 1; min-width: 200px; font-size: 20px; font-weight: 600; border: 0; outline: none; }
+  button { font: inherit; font-size: 14px; padding: 6px 12px; border: 1px solid #ccc; background: #fff; border-radius: 6px; cursor: pointer; }
+  button:hover { background: #f3f3f3; }
+  button.primary { background: #111; color: #fff; border-color: #111; }
+  button.danger { color: #b00020; }
+  button:disabled { opacity: .4; cursor: default; }
+  #status { font-size: 13px; color: #888; min-width: 120px; text-align: right; }
+  .panes { flex: 1; display: flex; min-height: 0; }
+  textarea { width: 50%; border: 0; border-right: 1px solid #e5e5e5; padding: 18px; resize: none; outline: none; font: 15px/1.6 "SFMono-Regular", Consolas, Menlo, monospace; }
+  #preview { width: 50%; overflow-y: auto; padding: 18px 28px; font-size: 17px; line-height: 1.7; }
+  #preview img { max-width: 100%; display: block; margin: 16px auto; }
+  #preview pre { background: #f6f6f6; padding: 12px 14px; border-radius: 6px; overflow-x: auto; }
+  #preview code { background: #f6f6f6; padding: 1px 4px; border-radius: 3px; }
+  #preview pre code { background: none; padding: 0; }
+  #preview blockquote { margin: 1em 0; padding-left: 14px; border-left: 4px solid #e0e0e0; color: #555; }
+  #preview table { border-collapse: collapse; }
+  #preview th, #preview td { border: 1px solid #ddd; padding: 5px 10px; }
+  .hint { padding: 6px 16px; font-size: 12px; color: #999; border-top: 1px solid #eee; }
+  textarea.drag { background: #fffbea; }
+</style>
+</head>
+<body>
+<aside>
+  <div style="padding: 14px;"><button class="primary" id="new" style="width:100%">+ New draft</button></div>
+  <h3>Drafts</h3>
+  <div class="list" id="drafts"></div>
+  <h3>Published</h3>
+  <div class="list" id="posts"></div>
+  <div style="flex:1"></div>
+  <div style="padding: 14px;"><button id="deploy" style="width:100%">Deploy to GitHub</button></div>
+</aside>
+<main>
+  <div class="bar">
+    <input id="title" placeholder="Post title" autocomplete="off">
+    <span id="status"></span>
+    <button id="save">Save</button>
+    <button id="publish" class="primary">Publish</button>
+    <button id="unpublish">Unpublish</button>
+    <button id="delete" class="danger">Delete</button>
+  </div>
+  <div class="panes">
+    <textarea id="body" placeholder="Write Markdown here. Paste or drop images. Math: $$ E = mc^2 $$" spellcheck="true"></textarea>
+    <div id="preview"></div>
+  </div>
+  <div class="hint">Math uses <code>$$...$$</code> (inline within text, display when on its own lines). Drafts stay local; published posts go live after Deploy.</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let cur = { kind: 'draft', name: null };
+let dirty = false, saveTimer = null, saving = null;
+
+async function api(method, url, body, headers) {
+  const res = await fetch(url, { method, headers: headers || (body !== undefined ? { 'Content-Type': 'application/json' } : {}), body: body === undefined ? undefined : (headers ? body : JSON.stringify(body)) });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  return data;
+}
+const setStatus = (t) => { $('status').textContent = t; };
+
+function renderMarkdown(md) {
+  const store = [];
+  md = md.replace(/\$\$([\s\S]+?)\$\$/g, (m, tex, off, src) => {
+    const display = /(^|\n)[ \t]*$/.test(src.slice(0, off)) && /^[ \t]*(\n|$)/.test(src.slice(off + m.length));
+    let html;
+    try { html = katex.renderToString(tex.trim(), { displayMode: display, throwOnError: false }); }
+    catch (e) { html = esc(m); }
+    store.push(html);
+    return `@@MATH${store.length - 1}@@`;
+  });
+  return marked.parse(md).replace(/@@MATH(\d+)@@/g, (_, i) => store[i]);
+}
+const renderPreview = () => { $('preview').innerHTML = renderMarkdown($('body').value); };
+
+function updateButtons() {
+  const isPost = cur.kind === 'post';
+  $('publish').style.display = isPost ? 'none' : '';
+  $('unpublish').style.display = isPost ? '' : 'none';
+  $('delete').disabled = !cur.name;
+  $('publish').disabled = !cur.name && !$('body').value && !$('title').value;
+  $('save').textContent = isPost ? 'Save changes' : 'Save';
+}
+
+async function refresh() {
+  const items = await api('GET', '/api/posts');
+  for (const [kind, el] of [['draft', $('drafts')], ['post', $('posts')]]) {
+    const list = items.filter((i) => i.kind === kind).sort((a, b) => kind === 'post' ? b.date.localeCompare(a.date) : b.mtime - a.mtime);
+    el.innerHTML = list.length ? '' : '<div class="empty">None</div>';
+    for (const i of list) {
+      const d = document.createElement('div');
+      d.className = 'item' + (cur.name === i.name && cur.kind === kind ? ' active' : '');
+      d.innerHTML = `${esc(i.title)}<small>${kind === 'post' ? esc(i.date) : 'draft'}</small>`;
+      d.onclick = () => openItem(kind, i.name);
+      el.appendChild(d);
+    }
+  }
+}
+
+function show(item) {
+  cur = { kind: item.kind, name: item.name };
+  $('title').value = item.title === item.name ? '' : item.title;
+  $('body').value = item.body;
+  dirty = false;
+  renderPreview(); updateButtons(); setStatus('');
+}
+
+async function openItem(kind, name) {
+  if (dirty) await save();
+  show(await api('GET', `/api/post?kind=${kind}&name=${encodeURIComponent(name)}`));
+  await refresh();
+}
+
+function save() {
+  clearTimeout(saveTimer);
+  if (saving) return saving.then(save);
+  const payload = { kind: cur.kind, name: cur.name, title: $('title').value.trim(), body: $('body').value };
+  if (!cur.name && !payload.title && !payload.body) return Promise.resolve();
+  setStatus('Saving...');
+  saving = api('POST', '/api/post', payload).then(async (item) => {
+    cur = { kind: item.kind, name: item.name };
+    dirty = false; setStatus('Saved'); updateButtons(); await refresh();
+  }).catch((e) => setStatus('Error: ' + e.message)).finally(() => { saving = null; });
+  return saving;
+}
+
+function markDirty() {
+  dirty = true; setStatus('Unsaved changes'); updateButtons();
+  clearTimeout(saveTimer); saveTimer = setTimeout(save, 1500);
+}
+
+async function insertImage(file) {
+  if (!file || !file.type.startsWith('image/')) return;
+  if (!cur.name) await save();
+  if (!cur.name) return;
+  const slug = cur.kind === 'post' ? cur.name.replace(/^\d{4}-\d{2}-\d{2}-/, '') : cur.name;
+  setStatus('Uploading image...');
+  try {
+    const { path } = await api('POST', `/api/image?slug=${slug}`, file, { 'Content-Type': file.type });
+    const ta = $('body'), md = `\n![](${path})\n`;
+    ta.setRangeText(md, ta.selectionStart, ta.selectionEnd, 'end');
+    renderPreview(); markDirty();
+  } catch (e) { setStatus('Error: ' + e.message); }
+}
+
+$('body').addEventListener('input', () => { renderPreview(); markDirty(); });
+$('title').addEventListener('input', markDirty);
+$('body').addEventListener('paste', (e) => {
+  const f = [...e.clipboardData.files].find((x) => x.type.startsWith('image/'));
+  if (f) { e.preventDefault(); insertImage(f); }
+});
+$('body').addEventListener('dragover', (e) => { e.preventDefault(); $('body').classList.add('drag'); });
+$('body').addEventListener('dragleave', () => $('body').classList.remove('drag'));
+$('body').addEventListener('drop', (e) => {
+  e.preventDefault(); $('body').classList.remove('drag');
+  [...e.dataTransfer.files].forEach(insertImage);
+});
+
+$('new').onclick = async () => {
+  if (dirty) await save();
+  cur = { kind: 'draft', name: null }; $('title').value = ''; $('body').value = '';
+  renderPreview(); updateButtons(); setStatus(''); await refresh(); $('title').focus();
+};
+$('save').onclick = save;
+$('publish').onclick = async () => {
+  if (!$('title').value.trim()) return setStatus('Add a title first');
+  await save();
+  try { show(await api('POST', '/api/publish', { name: cur.name })); setStatus('Published locally. Click Deploy to go live.'); await refresh(); }
+  catch (e) { setStatus('Error: ' + e.message); }
+};
+$('unpublish').onclick = async () => {
+  if (!confirm('Move this post back to drafts? It will disappear from the site after the next deploy.')) return;
+  await save();
+  try { show(await api('POST', '/api/unpublish', { name: cur.name })); setStatus('Moved to drafts. Deploy to update the site.'); await refresh(); }
+  catch (e) { setStatus('Error: ' + e.message); }
+};
+$('delete').onclick = async () => {
+  if (!confirm('Delete this ' + (cur.kind === 'post' ? 'published post' : 'draft') + ' permanently?')) return;
+  try {
+    await api('DELETE', `/api/post?kind=${cur.kind}&name=${encodeURIComponent(cur.name)}`);
+    cur = { kind: 'draft', name: null }; $('title').value = ''; $('body').value = ''; dirty = false;
+    renderPreview(); updateButtons(); setStatus(cur.kind === 'post' ? '' : 'Deleted'); await refresh();
+  } catch (e) { setStatus('Error: ' + e.message); }
+};
+$('deploy').onclick = async () => {
+  if (dirty) await save();
+  if (!confirm('Commit and push published posts and images to GitHub?')) return;
+  setStatus('Deploying...');
+  try { setStatus((await api('POST', '/api/deploy', {})).message); }
+  catch (e) { setStatus('Error: ' + e.message); }
+};
+window.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); save(); } });
+window.addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault(); });
+
+updateButtons(); refresh();
+</script>
+</body>
+</html>

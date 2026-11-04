@@ -5,6 +5,8 @@ author: Phạm Nguyễn Hải Long
 permalink: /blog/:year/:month/:title/
 
 markdown: kramdown
+# Posts dated today must build even when the CI clock (UTC) is behind local time.
+future: true
 highlighter: rouge
 
 plugins:
@@ -12,6 +14,7 @@ plugins:
   - jekyll-sitemap
 
 exclude:
+  - tools
   - Gemfile
   - Gemfile.lock
   - README.md
